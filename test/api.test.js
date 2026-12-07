@@ -20,7 +20,14 @@ test("HTTP 接口隔离会话，重复请求只执行一次", async (t) => {
   const first = await (await post("/api/games", { level: 1 })).json();
   const second = await (await post("/api/games", { level: 1 })).json();
   const url = "/api/games/" + first.id;
-  await post(url, { type: "manual", revision: 0 });
+  const manual = await (await post(url, { type: "manual", revision: 0 })).json();
+  const invalid = await post(url, {
+    type: "move",
+    revision: manual.revision,
+    direction: ["up"],
+  });
+  assert.equal(invalid.status, 422);
+  assert.deepEqual(await (await fetch(base + url)).json(), manual);
   const move = () => post(url, { type: "move", direction: "up", revision: 1 });
   const responses = await Promise.all([move(), move()]);
   assert.deepEqual(responses.map((r) => r.status).sort(), [200, 409]);

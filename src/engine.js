@@ -133,7 +133,11 @@ export function act(game, command, random = Math.random) {
     let next;
     if (auto) next = game.route[0];
     else {
-      requireRule(Object.hasOwn(directions, command.direction), "方向无效");
+      requireRule(
+        typeof command.direction === "string" &&
+          Object.hasOwn(directions, command.direction),
+        "方向无效",
+      );
       const [dx, dy] = directions[command.direction];
       next = position + dx + dy * level.width;
     }
