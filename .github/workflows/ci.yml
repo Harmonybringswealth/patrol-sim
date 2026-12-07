@@ -1,0 +1,20 @@
+name: Test and verify container
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - run: docker build --platform linux/amd64 -t warehouse-patrol:test .
+      - name: Verify HTTP inside container deployment
+        run: |
+          docker run -d --name patrol-ci -p 127.0.0.1:18080:8080 warehouse-patrol:test
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:18080/api/health
+          curl -fsS http://127.0.0.1:18080/ | grep -q '堆场'
+          docker stop patrol-ci
