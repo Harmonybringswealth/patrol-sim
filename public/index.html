@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#142e2d" />
+    <title>堆场 · 仓储巡检台</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <i aria-hidden="true"></i><strong>堆场</strong><span>仓储巡检台</span>
+      </div>
+      <span class="connected" id="connection">正在连接</span>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">WAREHOUSE PATROL</p>
+          <h1>仓区巡检</h1>
+          <p>巡经 A、B、C 三个点，再返回起点。</p>
+        </div>
+        <button class="reset" id="reset">重新开始</button>
+      </div>
+      <nav id="zones" aria-label="选择仓区"></nav>
+      <div class="workspace">
+        <section class="board">
+          <div class="boardtop">
+            <h2 id="mapTitle">仓区地图</h2>
+            <span>13 × 09</span>
+          </div>
+          <div class="plot">
+            <canvas
+              id="map"
+              width="780"
+              height="540"
+              aria-label="二维仓库地图，含起点、机器人、货架及巡检点"
+            ></canvas>
+          </div>
+          <div class="legend">
+            <span><b class="bot"></b>机器人</span
+            ><span><b class="shelf"></b>货架</span
+            ><span><b class="point"></b>巡检点</span
+            ><span><b class="hazard"></b>倾倒货架</span>
+          </div>
+        </section>
+        <aside>
+          <div class="panel">
+            <div class="sectionhead">
+              <h2>任务状态</h2>
+              <span id="phase">准备中</span>
+            </div>
+            <div class="steps">
+              <strong id="steps">0</strong><span>实际步数</span>
+            </div>
+            <div id="checks"></div>
+            <div id="position"></div>
+          </div>
+          <div class="panel">
+            <h2 id="controlsTitle">驾驶模式</h2>
+            <div id="controls"></div>
+            <p id="note" role="status"></p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <dialog id="confirm">
+      <h2>重新开始任务？</h2>
+      <p>当前步数与路线将被清除。</p>
+      <form method="dialog">
+        <button value="cancel">继续巡检</button
+        ><button class="primary" value="ok">重新开始</button>
+      </form>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
